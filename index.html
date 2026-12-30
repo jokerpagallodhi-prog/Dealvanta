@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#1746c8" />
+  <meta name="description" content="Dealvanta helps you compare product offers across stores and shop smarter." />
+  <title>Dealvanta — Compare Smart. Shop Smarter.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="demo-banner"><span class="dot"></span> Preview mode · Prices shown are sample data, not live retailer offers</div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Dealvanta home"><span class="brand-mark">D</span><span>dealvanta<span class="brand-period">.</span></span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <a class="active" href="#home">Discover</a><a href="#categories">Categories</a><a href="#how-it-works">How it works</a>
+    </nav>
+    <div class="header-actions"><button class="icon-button" id="savedButton" aria-label="Show saved products" title="Saved products">♡ <span id="savedCount">0</span></button><a class="header-cta" href="#deals">Explore deals <span>↗</span></a><button class="menu-button" id="menuButton" aria-label="Toggle navigation" aria-expanded="false">☰</button></div>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="spark">✦</span> A smarter way to shop</div>
+        <h1>Find the right product.<br><span>At the right price.</span></h1>
+        <p>Compare offers across stores, spot better value and make every shopping decision with confidence.</p>
+        <form class="search-bar" id="searchForm"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Search phones, headphones, laptops…" aria-label="Search products"><button type="submit">Search <span>→</span></button></form>
+        <div class="popular-searches"><span>Popular:</span><button data-search="smartphone">Smartphones</button><button data-search="headphones">Headphones</button><button data-search="laptop">Laptops</button></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of comparing shopping offers">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="float-tag tag-top">✓ Better value</div>
+        <div class="price-card main-price"><div class="mini-label">DEALVANTA PICK</div><div class="phone-illustration">▯</div><div class="price-lines"><b>Smart choice</b><span>Compare before you buy</span></div><div class="blue-check">✓</div></div>
+        <div class="float-tag tag-bottom"><span class="trend">↘</span> Compare in seconds</div>
+        <div class="art-spark spark-a">✦</div><div class="art-spark spark-b">✧</div>
+      </div>
+    </section>
+    <section class="trust-strip" aria-label="Dealvanta features"><div><span class="trust-icon">⌕</span><span><b>Easy discovery</b><small>Find products faster</small></span></div><div><span class="trust-icon">⇄</span><span><b>Side-by-side offers</b><small>Compare store prices</small></span></div><div><span class="trust-icon">♡</span><span><b>Save favourites</b><small>Keep your shortlist</small></span></div><div><span class="trust-icon">✓</span><span><b>Shop informed</b><small>Choose with confidence</small></span></div></section>
+    <section class="catalog-section" id="deals">
+      <div class="section-heading"><div><div class="eyebrow">THE SMART SHOPPER'S SHORTLIST</div><h2 id="catalogTitle">Explore popular picks</h2><p>Compare the sample offers available in this preview.</p></div><div class="sort-wrap"><label for="sortSelect">Sort by</label><select id="sortSelect"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name: A to Z</option></select></div></div>
+      <div class="catalog-layout">
+        <aside class="filters" id="categories"><div class="filter-heading"><b>Categories</b><button id="clearFilters">Clear</button></div><div id="categoryFilters" class="category-list"></div><div class="filter-note"><span>✦</span><b>Shop smarter</b><p>Compare the listed offers before choosing a store.</p></div></aside>
+        <div class="products-area"><div class="results-row"><span id="resultCount">Showing products</span><span class="sample-label">SAMPLE CATALOGUE</span></div><div class="product-grid" id="productGrid" aria-live="polite"></div><div class="empty-state" id="emptyState" hidden><div>⌕</div><h3>No matching products</h3><p>Try another search or clear your filters.</p><button class="secondary-button" id="resetSearch">Clear search</button></div></div>
+      </div>
+    </section>
+    <section class="how-section" id="how-it-works"><div class="eyebrow">SIMPLE BY DESIGN</div><h2>Smarter shopping in <span>three steps.</span></h2><div class="steps"><article><div class="step-number">01</div><div class="step-icon">⌕</div><h3>Search a product</h3><p>Look up something you're planning to buy.</p></article><article><div class="step-number">02</div><div class="step-icon">⇄</div><h3>Compare offers</h3><p>Review the sample store prices side by side.</p></article><article><div class="step-number">03</div><div class="step-icon">✓</div><h3>Choose confidently</h3><p>Check the retailer's final price and terms before buying.</p></article></div></section>
+    <section class="newsletter"><div><div class="eyebrow light">GOOD DEALS START HERE</div><h2>Make your next buy<br> a smarter one.</h2><p>Dealvanta is growing. Follow along as we build a better way to compare.</p></div><a href="#home" class="newsletter-link">Back to top ↑</a></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#home"><span class="brand-mark">D</span><span>dealvanta<span class="brand-period">.</span></span></a><p>Compare smart. Shop smarter.</p><div class="footer-bottom"><span>© <span id="year"></span> Dealvanta. All rights reserved.</span><span>Prices in this preview are illustrative sample data.</span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="compare-dialog" id="compareDialog"><div class="dialog-head"><div><div class="eyebrow">OFFER COMPARISON</div><h2 id="dialogTitle">Compare offers</h2></div><button class="close-button" id="closeDialog" aria-label="Close">×</button></div><div id="comparisonContent"></div><p class="dialog-disclaimer">Sample prices for demonstration only. Retailer names and prices are placeholders, not verified current offers. Always confirm the final price, delivery charges, seller and return policy on the retailer's website.</p></dialog>
+  <script src="api-config.js"></script><script src="app.js"></script>
+</body>
+</html>

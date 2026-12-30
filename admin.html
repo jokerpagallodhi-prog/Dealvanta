@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1746c8">
+  <title>Dealvanta Admin — Product Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="api-config.js"></script><script src="admin.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="index.html"><span class="mark">D</span>dealvanta<span>.</span><small>ADMIN</small></a><div class="top-actions"><a href="index.html" class="backlink">View storefront ↗</a><button id="logoutBtn" class="ghost" hidden>Lock dashboard</button></div></header>
+  <main class="wrap">
+    <section id="loginPanel" class="login-card">
+      <div class="eyebrow">PRIVATE WORKSPACE</div><h1>Welcome to Dealvanta Admin</h1><p>Enter the admin token configured in your Cloudflare Worker. It is kept only in this browser tab.</p>
+      <form id="loginForm"><label for="adminToken">Admin token</label><input id="adminToken" type="password" autocomplete="current-password" required placeholder="Enter your admin token"><button class="primary" type="submit">Unlock dashboard →</button></form>
+      <p class="hint">Only upload documents you are allowed to process. Extracted PDF text is sent to your configured Cloudflare AI service for organisation. First setup? Follow the deployment guide to configure the backend and create your secret token.</p>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="page-heading"><div><div class="eyebrow">PRODUCT OPERATIONS</div><h1>Product manager</h1><p>Import a catalogue, let AI organise it, review every field, then publish.</p></div><div class="status-pill"><i></i> Admin workspace</div></div>
+      <div class="stats"><article><span>Products on site</span><b id="liveCount">—</b></article><article><span>Ready to publish</span><b id="reviewCount">0</b></article><article><span>Import source</span><b id="sourceType">Not selected</b></article></div>
+      <div class="panel import-panel"><div class="panel-title"><div><span class="step">01</span><div><h2>Upload your product PDF</h2><p>Best for text-based PDFs containing product names, details and retailer offers.</p></div></div><span class="tag">PDF · CSV · JSON</span></div>
+        <label class="dropzone" id="dropzone" for="fileInput"><input id="fileInput" type="file" accept=".pdf,.csv,.json,application/pdf,text/csv,application/json"><span class="upload-icon">↑</span><strong>Choose a file or drop it here</strong><small>PDF, CSV or JSON · PDF text extraction runs in your browser</small><em id="fileName">No file selected</em></label>
+        <div class="actions"><button id="extractBtn" class="secondary" disabled>Extract product information</button><button id="aiBtn" class="primary" disabled>✦ Organise with AI</button></div>
+        <div id="progressWrap" class="progress-wrap" hidden><div class="progress-label"><span id="progressText">Processing…</span><span id="progressPct">0%</span></div><div class="progress"><i id="progressBar"></i></div></div>
+        <div id="extractNotice" class="notice" hidden></div>
+      </div>
+      <div class="panel"><div class="panel-title"><div><span class="step">02</span><div><h2>Review organised products</h2><p>Correct anything AI couldn't confidently read. Missing prices stay blank; AI must not guess.</p></div></div><div class="review-actions"><button id="downloadJson" class="ghost" disabled>Export JSON</button><button id="publishBtn" class="primary" disabled>Publish approved products</button></div></div>
+        <div id="emptyReview" class="empty"><div>▤</div><b>Your review list is empty</b><p>Upload a catalogue and organise it with AI to see products here.</p></div>
+        <div id="reviewArea" hidden><div class="review-summary" id="reviewSummary"></div><div id="productReview" class="product-review"></div></div>
+      </div>
+      <div class="panel"><div class="panel-title"><div><span class="step">03</span><div><h2>Products already published</h2><p>These records are currently available from the Dealvanta product API.</p></div></div><button id="refreshBtn" class="ghost">Refresh list</button></div><div id="publishedList" class="published-list"><p class="muted">Loading published products…</p></div></div>
+      <div class="footnote"><b>Important:</b> AI extracts and structures information; it cannot verify a retailer's live price by itself. Only publish offers from sources you're authorised to use. Product records are published as <b>draft</b> by default unless you explicitly approve them below. Scanned/image-only PDFs need OCR before extraction.</div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+</body></html>
